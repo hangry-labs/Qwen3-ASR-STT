@@ -531,6 +531,8 @@ Snapshot commands intentionally follow the rolling `latest` tags. Published-rele
 
 ### v1.1 Snapshot
 
+- Updated dnspython to 2.9.2 for [CVE-2026-128089](https://github.com/rthalley/dnspython/security/advisories/GHSA-vvf4-9x63-8xvv), which fixes excessive memory/CPU consumption when parsing malicious WKS zone records. Raised the dependency floor to prevent vulnerable versions from returning during lock regeneration.
+
 - Documented the confirmed Chinese/Korean recognition and timestamp limitation from [QwenLM/Qwen3-ASR#221](https://github.com/QwenLM/Qwen3-ASR/issues/221), including a bounded context workaround. This remains an open model-quality issue; inference defaults are unchanged.
 
 - Updated the inference dependency stack to vLLM 0.32, PyTorch 2.13/CUDA 13.0, and Transformers 5.19, with patched Pillow, aiohttp, certifi, dnspython, filelock, and OpenTelemetry dependencies. Removed the unused remote-theme ZIP loader from the local website builder. See the [dependency security review](docs/dependency-security.md) for remaining upstream constraints.

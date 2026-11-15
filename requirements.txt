@@ -34,7 +34,7 @@ decorator==5.3.1
 depyf==0.20.0
 detect-installer==0.2.1
 dill==0.4.1
-dnspython==2.9.0
+dnspython==2.9.2
 docstring-parser==0.18.0
 dynet38==2.2
 einops==0.8.2

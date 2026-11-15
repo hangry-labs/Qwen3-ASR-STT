@@ -5,7 +5,36 @@ This records the development source changes, not a claim that existing image
 tags have been rebuilt. Published images receive these changes only after a
 new build is released.
 
-## Dependency changes
+## Follow-up: CVE-2026-128089 (2026-11-15)
+
+The October review's dnspython 2.9.0 pin is affected by
+[GHSA-vvf4-9x63-8xvv / CVE-2026-128089](https://github.com/rthalley/dnspython/security/advisories/GHSA-vvf4-9x63-8xvv).
+Upstream identifies 2.9.2 as patched. A WKS zone-text record can supply a
+service number outside the valid 0–65535 range and trigger excessive bitmap
+allocation and CPU consumption.
+
+Updated `requirements.txt` to dnspython 2.9.2 and the security floor in
+`requirements.in` to `dnspython>=2.9.2`. Targeted Linux/Python 3.13 lock
+resolution changed no other locked package. The application does not accept
+DNS zone files or WKS text through its UI/API/MCP contracts; remote-audio
+hostname resolution uses the system resolver. This limits the demonstrated
+attack surface but is not a reason to retain the vulnerable dependency.
+
+A bounded before/after probe used service number 65536: 2.9.0 accepted it,
+while 2.9.2 raised the expected syntax error. Valid WKS service numbers 0,
+53 and 65535 round-tripped successfully, as did ordinary A, AAAA and MX
+responses and resolver-answer construction. No large allocation payload was
+used. The existing 35 API tests and 11 MCP tests passed with dnspython 2.9.2
+in an isolated Windows/Python 3.13 environment using the selected runtime
+dependencies constrained by the project lock. These are contract tests with
+test inference implementations, not a new GPU inference or Linux-image test.
+
+This follow-up updates source dependencies only. Existing containers need an
+image built from the updated lock; no image was rebuilt or deployed during
+this review. The October review and its other unresolved constraints below
+remain historical evidence, not a new all-dependency audit on November 15.
+
+## Dependency changes (2026-10-28)
 
 | Dependency | Previous | Selected | Open alerts addressed |
 | --- | --- | --- | --- |
