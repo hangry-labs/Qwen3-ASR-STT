@@ -348,3 +348,6 @@ This is an independently maintained Hangry Labs packaging and serving fork of th
 The upstream Qwen team provides the model architecture, weights, and research. Hangry Labs maintains this Docker-first runtime packaging, local UI/API integration, benchmarking, documentation, and release workflow.
 
 License and attribution are preserved in the repository [LICENSE](https://github.com/hangry-labs/Qwen3-ASR-STT/blob/main/LICENSE) and [third-party notices](https://hangry-labs.github.io/Qwen3-ASR-STT/THIRD_PARTY_NOTICES.html).
+
+Original Hangry Labs material in this document is available under
+[Apache 2.0-NC](../LICENSE-HANGRY-LABS).

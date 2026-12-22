@@ -31,3 +31,6 @@ These are optional experiments, not a general fix or a guarantee for production 
 Korean transcription remains supported. Korean-selected timestamp alignment separately requires an optional tokenizer that is not bundled; such requests return an actionable 422 error. That packaging boundary does not explain or resolve incorrectly aligned mixed speech labeled Chinese.
 
 The runtime keeps its existing decoding and silence behavior. Shorter automatic segmentation was investigated but dropped other words and introduced errors, so it is not enabled as a workaround. We acknowledge this model limitation; no automatic downstream workaround is planned without a broadly validated solution.
+
+Original Hangry Labs material in this document is available under
+[Apache 2.0-NC](../LICENSE-HANGRY-LABS).

@@ -718,3 +718,9 @@ If you use Qwen3-ASR in research, cite the upstream Qwen3-ASR paper. Use the can
 ```text
 https://arxiv.org/abs/2601.21337
 ```
+
+### Hangry Labs documentation
+
+[Apache 2.0-NC](LICENSE-HANGRY-LABS) applies to the original Hangry Labs material
+in the standalone documents listed there. See the existing project and
+third-party notices for the licenses of code, models and dependencies.
